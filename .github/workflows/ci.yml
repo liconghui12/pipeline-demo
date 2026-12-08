@@ -1,0 +1,24 @@
+name: 我的第一条流水线
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 第一步，把代码拿下来
+        uses: actions/checkout@v4
+
+      - name: 第二步，看看仓库里有什么
+        run: ls -la
+
+      - name: 第三步，模拟构建
+        run: echo "构建完成" > build-result.txt
+
+      - name: 第四步，检查构建结果
+        run: cat build-result.txt
+
+      - name: 第五步，检查网页文件存在
+        run: test -f index.html
